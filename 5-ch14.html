@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 14 - Comprehension Check 12-13 | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+.txt{white-space:pre-wrap}</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 14 · Comprehension Check 12-13</h1>
+<div class="h1ar">الفصل الرابع عشر · فحص الفهم 12-13</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 30</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo JavaScript course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "Which version is correct?  (Lowercase math)", "qa": "أي نسخة صحيحة؟  (ReferenceError)", "o": [["math.max(10,20)", ""], ["console.log(Math.random);", ""], ["Math.round(5.5)", ""], ["Math.max(10,20)", ""]], "a": 3, "w": "The other versions have the mistake \"Lowercase math\" which gives: capital M · حرف M كبير.", "wa": "النسخ الأخرى فيها الخطأ \"ReferenceError\" والنتيجة: capital M · حرف M كبير.", "code": ""}, {"q": "Which version is correct?  (Floor and round swapped)", "qa": "أي نسخة صحيحة؟  (5.5 gives 6 when you wanted 5)", "o": [["Math.floor(5.5)", ""], ["math.max(10,20)", ""], ["console.log(Math.random);", ""], ["Math.round(5.5)", ""]], "a": 0, "w": "The other versions have the mistake \"Floor and round swapped\" which gives: floor goes down · الأسفل ينزل.", "wa": "النسخ الأخرى فيها الخطأ \"5.5 gives 6 when you wanted 5\" والنتيجة: floor goes down · الأسفل ينزل.", "code": ""}, {"q": "Which version is correct?  (Random without brackets)", "qa": "أي نسخة صحيحة؟  (It prints the function, not a number)", "o": [["math.max(10,20)", ""], ["console.log(Math.random());", ""], ["console.log(Math.random);", ""], ["Math.round(5.5)", ""]], "a": 1, "w": "The other versions have the mistake \"Random without brackets\" which gives: call it · استدعها.", "wa": "النسخ الأخرى فيها الخطأ \"It prints the function, not a number\" والنتيجة: call it · استدعها.", "code": ""}, {"q": "Which version is correct?  (Forgetting return)", "qa": "أي نسخة صحيحة؟  (The call prints undefined)", "o": [["function split4(t) { let r = t / 4; return r; }", ""], ["Math.round(5.5)", ""], ["math.max(10,20)", ""], ["console.log(Math.random);", ""]], "a": 0, "w": "The other versions have the mistake \"Forgetting return\" which gives: return it · أرجعه.", "wa": "النسخ الأخرى فيها الخطأ \"The call prints undefined\" والنتيجة: return it · أرجعه.", "code": ""}, {"q": "Which version is correct?  (Dot in a function name)", "qa": "أي نسخة صحيحة؟  (SyntaxError)", "o": [["Math.round(5.5)", ""], ["function split4(t)", ""], ["math.max(10,20)", ""], ["console.log(Math.random);", ""]], "a": 1, "w": "The other versions have the mistake \"Dot in a function name\" which gives: no dots · بدون نقاط.", "wa": "النسخ الأخرى فيها الخطأ \"SyntaxError\" والنتيجة: no dots · بدون نقاط.", "code": ""}, {"q": "Which version is correct?  (No argument at the call)", "qa": "أي نسخة صحيحة؟  (NaN)", "o": [["console.log(Math.random);", ""], ["math.max(10,20)", ""], ["split4(1200)", ""], ["Math.round(5.5)", ""]], "a": 2, "w": "The other versions have the mistake \"No argument at the call\" which gives: pass the value · مرّر القيمة.", "wa": "النسخ الأخرى فيها الخطأ \"NaN\" والنتيجة: pass the value · مرّر القيمة.", "code": ""}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["6\n6\n5", ""], ["300", ""], ["20\n10", ""], ["0.52876903...", ""]], "a": 0, "w": "Run it line by line. The output is: 6 / 6 / 5", "wa": "نفّذه سطرًا سطرًا. الناتج: 6 / 6 / 5", "code": "console.log(Math.round(5.7));\nconsole.log(Math.round(5.5));\nconsole.log(Math.floor(5.5));"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["0.52876903...", ""], ["300", ""], ["20\n10", ""], ["6\n6\n5", ""]], "a": 2, "w": "Run it line by line. The output is: 20 / 10", "wa": "نفّذه سطرًا سطرًا. الناتج: 20 / 10", "code": "console.log(Math.max(10,20));\nconsole.log(Math.min(10,20));"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["300", ""], ["20\n10", ""], ["0.52876903...", ""], ["6\n6\n5", ""]], "a": 2, "w": "Run it line by line. The output is: 0.52876903...", "wa": "نفّذه سطرًا سطرًا. الناتج: 0.52876903...", "code": "console.log(Math.random());"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["0.52876903...", ""], ["6\n6\n5", ""], ["20\n10", ""], ["300", ""]], "a": 3, "w": "Run it line by line. The output is: 300", "wa": "نفّذه سطرًا سطرًا. الناتج: 300", "code": "function split4(total) {\nlet result = total / 4;\nreturn result;\n}\nconsole.log(split4(1200));"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["20\n10", ""], ["6\n6\n5", ""], ["0.52876903...", ""], ["a whole number from 0 to 9", ""]], "a": 3, "w": "Run it line by line. The output is: a whole number from 0 to 9", "wa": "نفّذه سطرًا سطرًا. الناتج: a whole number from 0 to 9", "code": "console.log(Math.floor(Math.random() * 10));"}, {"q": "What does this print?", "qa": "ماذا يطبع هذا؟", "o": [["6", ""], ["5.5", ""], ["an error", "خطأ"], ["5", ""]], "a": 0, "w": "The correct answer is 6.", "wa": "الإجابة الصحيحة: 6.", "code": "console.log(Math.round(5.5));"}, {"q": "What does this print?", "qa": "ماذا يطبع هذا؟", "o": [["6", ""], ["5", ""], ["5.5", ""], ["an error", "خطأ"]], "a": 1, "w": "The correct answer is 5.", "wa": "الإجابة الصحيحة: 5.", "code": "console.log(Math.floor(5.5));"}, {"q": "Which function returns the biggest value?", "qa": "أي دالة تعيد أكبر قيمة؟", "o": [["Math.random", ""], ["Math.min", ""], ["Math.round", ""], ["Math.max", ""]], "a": 3, "w": "The correct answer is Math.max.", "wa": "الإجابة الصحيحة: Math.max.", "code": ""}, {"q": "What does this print?", "qa": "ماذا يطبع هذا؟", "o": [["1200", ""], ["undefined", ""], ["300", ""], ["400", ""]], "a": 2, "w": "The correct answer is 300.", "wa": "الإجابة الصحيحة: 300.", "code": "function split4(total) {\nlet result = total / 4;\nreturn result;\n}\nconsole.log(split4(1200));"}, {"q": "What does Math.round(5.7) mean or do?", "qa": "ماذا تعني Math.round(5.7) أو ماذا تفعل؟", "o": [["nearest", "الأقرب"], ["always down", "دائمًا لأسفل"], ["the value you pass", "القيمة المُمرَّرة"], ["five or more goes up", "خمسة أو أكثر ترفع"]], "a": 0, "w": "Math.round(5.7): nearest.", "wa": "Math.round(5.7): الأقرب.", "code": ""}, {"q": "What does Math.round(5.5) mean or do?", "qa": "ماذا تعني Math.round(5.5) أو ماذا تفعل؟", "o": [["five or more goes up", "خمسة أو أكثر ترفع"], ["always down", "دائمًا لأسفل"], ["the value you pass", "القيمة المُمرَّرة"], ["nearest", "الأقرب"]], "a": 0, "w": "Math.round(5.5): five or more goes up.", "wa": "Math.round(5.5): خمسة أو أكثر ترفع.", "code": ""}, {"q": "What does Math.floor(5.5) mean or do?", "qa": "ماذا تعني Math.floor(5.5) أو ماذا تفعل؟", "o": [["nearest", "الأقرب"], ["the value you pass", "القيمة المُمرَّرة"], ["always down", "دائمًا لأسفل"], ["five or more goes up", "خمسة أو أكثر ترفع"]], "a": 2, "w": "Math.floor(5.5): always down.", "wa": "Math.floor(5.5): دائمًا لأسفل.", "code": ""}, {"q": "What does 5.7 mean or do?", "qa": "ماذا تعني 5.7 أو ماذا تفعل؟", "o": [["always down", "دائمًا لأسفل"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["nearest", "الأقرب"], ["the value you pass", "القيمة المُمرَّرة"]], "a": 3, "w": "5.7: the value you pass.", "wa": "5.7: القيمة المُمرَّرة.", "code": ""}, {"q": "What does Math.max(10,20) mean or do?", "qa": "ماذا تعني Math.max(10,20) أو ماذا تفعل؟", "o": [["nearest", "الأقرب"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["always down", "دائمًا لأسفل"], ["the biggest", "الأكبر"]], "a": 3, "w": "Math.max(10,20): the biggest.", "wa": "Math.max(10,20): الأكبر.", "code": ""}, {"q": "What does Math.min(10,20) mean or do?", "qa": "ماذا تعني Math.min(10,20) أو ماذا تفعل؟", "o": [["nearest", "الأقرب"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["the smallest", "الأصغر"], ["always down", "دائمًا لأسفل"]], "a": 2, "w": "Math.min(10,20): the smallest.", "wa": "Math.min(10,20): الأصغر.", "code": ""}, {"q": "What does commas mean or do?", "qa": "ماذا تعني commas أو ماذا تفعل؟", "o": [["five or more goes up", "خمسة أو أكثر ترفع"], ["any number of values", "أي عدد من القيم"], ["nearest", "الأقرب"], ["always down", "دائمًا لأسفل"]], "a": 1, "w": "commas: any number of values.", "wa": "commas: أي عدد من القيم.", "code": ""}, {"q": "What does Math mean or do?", "qa": "ماذا تعني Math أو ماذا تفعل؟", "o": [["lowercase fails", "الحرف الصغير يفشل"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["nearest", "الأقرب"], ["always down", "دائمًا لأسفل"]], "a": 0, "w": "Math: lowercase fails.", "wa": "Math: الحرف الصغير يفشل.", "code": ""}, {"q": "What does Math.random() mean or do?", "qa": "ماذا تعني Math.random() أو ماذا تفعل؟", "o": [["never reaches 1", "لا تصل إلى 1"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["nearest", "الأقرب"], ["always down", "دائمًا لأسفل"]], "a": 0, "w": "Math.random(): never reaches 1.", "wa": "Math.random(): لا تصل إلى 1.", "code": ""}, {"q": "What does no argument mean or do?", "qa": "ماذا تعني no argument أو ماذا تفعل؟", "o": [["nearest", "الأقرب"], ["nothing inside", "لا شيء بالداخل"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["always down", "دائمًا لأسفل"]], "a": 1, "w": "no argument: nothing inside.", "wa": "no argument: لا شيء بالداخل.", "code": ""}, {"q": "What does each run mean or do?", "qa": "ماذا تعني each run أو ماذا تفعل؟", "o": [["unpredictable", "غير متوقع"], ["always down", "دائمًا لأسفل"], ["nearest", "الأقرب"], ["five or more goes up", "خمسة أو أكثر ترفع"]], "a": 0, "w": "each run: unpredictable.", "wa": "each run: غير متوقع.", "code": ""}, {"q": "What does * 10 mean or do?", "qa": "ماذا تعني * 10 أو ماذا تفعل؟", "o": [["moves the ones place", "ينقل خانة الآحاد"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["always down", "دائمًا لأسفل"], ["nearest", "الأقرب"]], "a": 0, "w": "* 10: moves the ones place.", "wa": "* 10: ينقل خانة الآحاد.", "code": ""}, {"q": "What does function split4(total) mean or do?", "qa": "ماذا تعني function split4(total) أو ماذا تفعل؟", "o": [["nearest", "الأقرب"], ["always down", "دائمًا لأسفل"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["name and argument", "الاسم والوسيط"]], "a": 3, "w": "function split4(total): name and argument.", "wa": "function split4(total): الاسم والوسيط.", "code": ""}, {"q": "What does total / 4 mean or do?", "qa": "ماذا تعني total / 4 أو ماذا تفعل؟", "o": [["one share", "نصيب واحد"], ["nearest", "الأقرب"], ["five or more goes up", "خمسة أو أكثر ترفع"], ["always down", "دائمًا لأسفل"]], "a": 0, "w": "total / 4: one share.", "wa": "total / 4: نصيب واحد.", "code": ""}, {"q": "What does return result mean or do?", "qa": "ماذا تعني return result أو ماذا تفعل؟", "o": [["five or more goes up", "خمسة أو أكثر ترفع"], ["nearest", "الأقرب"], ["300", ""], ["always down", "دائمًا لأسفل"]], "a": 2, "w": "return result: 300.", "wa": "return result: 300.", "code": ""}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa; var oc=document.getElementById('cb'); if(oc) oc.remove(); if(d.code){var p=document.createElement('pre'); p.id='cb'; p.textContent=d.code; p.style.cssText='background:#12151c;color:#e8ecf5;padding:12px 14px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font-size:15px;margin:0 0 14px'; el('qar').after(p);}
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
