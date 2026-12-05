@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 11 - Comprehension Check 9-10 | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+.txt{white-space:pre-wrap}</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 11 · Comprehension Check 9-10</h1>
+<div class="h1ar">الفصل الحادي عشر · فحص الفهم 9-10</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 30</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo JavaScript course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "Which version is correct?  (And where or was meant)", "qa": "أي نسخة صحيحة؟  (The test is too strict)", "o": [["if (age <= 15 || age >= 70)", ""], ["if (age <= 15 && age >= 70)", ""], ["if (age <= 18 || people >= 5)", ""], ["if (a & b)", ""]], "a": 0, "w": "The other versions have the mistake \"And where or was meant\" which gives: either side · أي جانب.", "wa": "النسخ الأخرى فيها الخطأ \"The test is too strict\" والنتيجة: either side · أي جانب.", "code": ""}, {"q": "Which version is correct?  (Or where and was meant)", "qa": "أي نسخة صحيحة؟  (The test is too loose)", "o": [["if (age <= 15 && age >= 70)", ""], ["if (age <= 18 && people >= 5)", ""], ["if (age <= 18 || people >= 5)", ""], ["if (a & b)", ""]], "a": 1, "w": "The other versions have the mistake \"Or where and was meant\" which gives: both sides · الجانبان.", "wa": "النسخ الأخرى فيها الخطأ \"The test is too loose\" والنتيجة: both sides · الجانبان.", "code": ""}, {"q": "Which version is correct?  (Single ampersand)", "qa": "أي نسخة صحيحة؟  (Not a condition joiner)", "o": [["if (a && b)", ""], ["if (a & b)", ""], ["if (age <= 18 || people >= 5)", ""], ["if (age <= 15 && age >= 70)", ""]], "a": 0, "w": "The other versions have the mistake \"Single ampersand\" which gives: double it · ضاعفها.", "wa": "النسخ الأخرى فيها الخطأ \"Not a condition joiner\" والنتيجة: double it · ضاعفها.", "code": ""}, {"q": "Which version is correct?  (Semicolon after the update)", "qa": "أي نسخة صحيحة؟  (SyntaxError)", "o": [["if (age <= 18 || people >= 5)", ""], ["if (a & b)", ""], ["for (let i = 0; i < 5; i++)", ""], ["if (age <= 15 && age >= 70)", ""]], "a": 2, "w": "The other versions have the mistake \"Semicolon after the update\" which gives: remove it · احذفها.", "wa": "النسخ الأخرى فيها الخطأ \"SyntaxError\" والنتيجة: remove it · احذفها.", "code": ""}, {"q": "Which version is correct?  (Starting at 1 by habit)", "qa": "أي نسخة صحيحة؟  (One round too few)", "o": [["if (age <= 15 && age >= 70)", ""], ["if (a & b)", ""], ["for (let i = 0; i < 5; i++)", ""], ["if (age <= 18 || people >= 5)", ""]], "a": 2, "w": "The other versions have the mistake \"Starting at 1 by habit\" which gives: start at 0 · ابدأ من 0.", "wa": "النسخ الأخرى فيها الخطأ \"One round too few\" والنتيجة: start at 0 · ابدأ من 0.", "code": ""}, {"q": "Which version is correct?  (Counting without updating)", "qa": "أي نسخة صحيحة؟  (Infinite loop)", "o": [["if (a & b)", ""], ["if (age <= 15 && age >= 70)", ""], ["if (age <= 18 || people >= 5)", ""], ["for (let i = 0; i < 5; i++)", ""]], "a": 3, "w": "The other versions have the mistake \"Counting without updating\" which gives: update it · حدّثه.", "wa": "النسخ الأخرى فيها الخطأ \"Infinite loop\" والنتيجة: update it · حدّثه.", "code": ""}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["Discounts available", ""], ["Student group discount", ""], ["Good morning (10 lines)", ""], ["Go for it (5 lines)", ""]], "a": 1, "w": "Run it line by line. The output is: Student group discount", "wa": "نفّذه سطرًا سطرًا. الناتج: Student group discount", "code": "let age = 15;\nlet numberOfPeople = 7;\nif (age <= 18 && numberOfPeople >= 5) {\nconsole.log(\"Student group discount\");\n}"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["Student group discount", ""], ["Go for it (5 lines)", ""], ["Good morning (10 lines)", ""], ["Discounts available", ""]], "a": 3, "w": "Run it line by line. The output is: Discounts available", "wa": "نفّذه سطرًا سطرًا. الناتج: Discounts available", "code": "let age = 15;\nif (age <= 15 || age >= 70) {\nconsole.log(\"Discounts available\");\n}"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["Student group discount", ""], ["Discounts available", ""], ["Go for it (5 lines)", ""], ["Good morning (10 lines)", ""]], "a": 3, "w": "Run it line by line. The output is: Good morning (10 lines)", "wa": "نفّذه سطرًا سطرًا. الناتج: Good morning (10 lines)", "code": "for (let i = 0; i < 10; i++) {\nconsole.log(\"Good morning\");\n}"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["Good morning (10 lines)", ""], ["Go for it (5 lines)", ""], ["Discounts available", ""], ["Student group discount", ""]], "a": 1, "w": "Run it line by line. The output is: Go for it (5 lines)", "wa": "نفّذه سطرًا سطرًا. الناتج: Go for it (5 lines)", "code": "for (let i = 0; i < 5; i++) {\nconsole.log(\"Go for it\");\n}"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["Child rate", ""], ["Discounts available", ""], ["Student group discount", ""], ["Good morning (10 lines)", ""]], "a": 0, "w": "Run it line by line. The output is: Child rate", "wa": "نفّذه سطرًا سطرًا. الناتج: Child rate", "code": "let age = 15;\nif (age <= 18 && age >= 5) console.log(\"Child rate\");\nelse console.log(\"Full rate\");"}, {"q": "What does this print?", "qa": "ماذا يطبع هذا؟", "o": [["an error", "خطأ"], ["Discount", ""], ["false", ""], ["nothing", "لا شيء"]], "a": 1, "w": "The correct answer is Discount.", "wa": "الإجابة الصحيحة: Discount.", "code": "let age = 15;\nif (age = 70) {\nconsole.log(\"Discount\");\n}"}, {"q": "How many lines does this print?", "qa": "كم سطرًا يطبع هذا؟", "o": [["10", ""], ["5", ""], ["4", ""], ["6", ""]], "a": 1, "w": "The correct answer is 5.", "wa": "الإجابة الصحيحة: 5.", "code": "for (let i = 0; i < 5; i++) {\nconsole.log(\"Go for it\");\n}"}, {"q": "Which sign means both conditions must be true?", "qa": "أي إشارة تعني وجوب تحقق الشرطين؟", "o": [["|", ""], ["&", ""], ["||", ""], ["&&", ""]], "a": 3, "w": "The correct answer is &&.", "wa": "الإجابة الصحيحة: &&.", "code": ""}, {"q": "What does this print?", "qa": "ماذا يطبع هذا؟", "o": [["Yes", ""], ["No", ""], ["both", "كلاهما"], ["nothing", "لا شيء"]], "a": 1, "w": "The correct answer is No.", "wa": "الإجابة الصحيحة: No.", "code": "let age = 25;\nlet people = 7;\nif (age = 5) {\nconsole.log(\"Yes\");\n} else {\nconsole.log(\"No\");\n}"}, {"q": "What does age <= 18 mean or do?", "qa": "ماذا تعني age <= 18 أو ماذا تفعل؟", "o": [["the whole test fails", "الفحص كله يفشل"], ["15 is young enough", "15 صغير بما يكفي"], ["7 people", "7 أشخاص"], ["both sides", "الجانبان"]], "a": 1, "w": "age <= 18: 15 is young enough.", "wa": "age <= 18: 15 صغير بما يكفي.", "code": ""}, {"q": "What does numberOfPeople >= 5 mean or do?", "qa": "ماذا تعني numberOfPeople >= 5 أو ماذا تفعل؟", "o": [["15 is young enough", "15 صغير بما يكفي"], ["the whole test fails", "الفحص كله يفشل"], ["7 people", "7 أشخاص"], ["both sides", "الجانبان"]], "a": 2, "w": "numberOfPeople >= 5: 7 people.", "wa": "numberOfPeople >= 5: 7 أشخاص.", "code": ""}, {"q": "What does && mean or do?", "qa": "ماذا تعني && أو ماذا تفعل؟", "o": [["7 people", "7 أشخاص"], ["the whole test fails", "الفحص كله يفشل"], ["15 is young enough", "15 صغير بما يكفي"], ["both sides", "الجانبان"]], "a": 3, "w": "&&: both sides.", "wa": "&&: الجانبان.", "code": ""}, {"q": "What does one side false mean or do?", "qa": "ماذا تعني one side false أو ماذا تفعل؟", "o": [["both sides", "الجانبان"], ["the whole test fails", "الفحص كله يفشل"], ["15 is young enough", "15 صغير بما يكفي"], ["7 people", "7 أشخاص"]], "a": 1, "w": "one side false: the whole test fails.", "wa": "one side false: الفحص كله يفشل.", "code": ""}, {"q": "What does age <= 15 mean or do?", "qa": "ماذا تعني age <= 15 أو ماذا تفعل؟", "o": [["15 is young enough", "15 صغير بما يكفي"], ["both sides", "الجانبان"], ["7 people", "7 أشخاص"], ["15 or under", "15 أو أقل"]], "a": 3, "w": "age <= 15: 15 or under.", "wa": "age <= 15: 15 أو أقل.", "code": ""}, {"q": "What does age >= 70 mean or do?", "qa": "ماذا تعني age >= 70 أو ماذا تفعل؟", "o": [["both sides", "الجانبان"], ["7 people", "7 أشخاص"], ["not here", "ليس هنا"], ["15 is young enough", "15 صغير بما يكفي"]], "a": 2, "w": "age >= 70: not here.", "wa": "age >= 70: ليس هنا.", "code": ""}, {"q": "What does true || false mean or do?", "qa": "ماذا تعني true || false أو ماذا تفعل؟", "o": [["one side is enough", "جانب يكفي"], ["7 people", "7 أشخاص"], ["15 is young enough", "15 صغير بما يكفي"], ["both sides", "الجانبان"]], "a": 0, "w": "true || false: one side is enough.", "wa": "true || false: جانب يكفي.", "code": ""}, {"q": "What does || mean or do?", "qa": "ماذا تعني || أو ماذا تفعل؟", "o": [["15 is young enough", "15 صغير بما يكفي"], ["7 people", "7 أشخاص"], ["a vertical bar twice", "شريط عمودي مرتين"], ["both sides", "الجانبان"]], "a": 2, "w": "||: a vertical bar twice.", "wa": "||: شريط عمودي مرتين.", "code": ""}, {"q": "What does let i = 0 mean or do?", "qa": "ماذا تعني let i = 0 أو ماذا تفعل؟", "o": [["both sides", "الجانبان"], ["the counter begins at zero", "العداد يبدأ من صفر"], ["15 is young enough", "15 صغير بما يكفي"], ["7 people", "7 أشخاص"]], "a": 1, "w": "let i = 0: the counter begins at zero.", "wa": "let i = 0: العداد يبدأ من صفر.", "code": ""}, {"q": "What does i < 10 mean or do?", "qa": "ماذا تعني i < 10 أو ماذا تفعل؟", "o": [["both sides", "الجانبان"], ["true means run again", "صحيح يعني التكرار"], ["15 is young enough", "15 صغير بما يكفي"], ["7 people", "7 أشخاص"]], "a": 1, "w": "i < 10: true means run again.", "wa": "i < 10: صحيح يعني التكرار.", "code": ""}, {"q": "What does i++ mean or do?", "qa": "ماذا تعني i++ أو ماذا تفعل؟", "o": [["15 is young enough", "15 صغير بما يكفي"], ["7 people", "7 أشخاص"], ["adds one", "يزيد واحدًا"], ["both sides", "الجانبان"]], "a": 2, "w": "i++: adds one.", "wa": "i++: يزيد واحدًا.", "code": ""}, {"q": "What does { } mean or do?", "qa": "ماذا تعني { } أو ماذا تفعل؟", "o": [["both sides", "الجانبان"], ["what repeats", "ما يتكرر"], ["7 people", "7 أشخاص"], ["15 is young enough", "15 صغير بما يكفي"]], "a": 1, "w": "{ }: what repeats.", "wa": "{ }: ما يتكرر.", "code": ""}, {"q": "What does i < 5 mean or do?", "qa": "ماذا تعني i < 5 أو ماذا تفعل؟", "o": [["7 people", "7 أشخاص"], ["15 is young enough", "15 صغير بما يكفي"], ["both sides", "الجانبان"], ["zero to four", "من صفر إلى أربعة"]], "a": 3, "w": "i < 5: zero to four.", "wa": "i < 5: من صفر إلى أربعة.", "code": ""}, {"q": "What does i < 10 mean or do?", "qa": "ماذا تعني i < 10 أو ماذا تفعل؟", "o": [["15 is young enough", "15 صغير بما يكفي"], ["7 people", "7 أشخاص"], ["zero to nine", "من صفر إلى تسعة"], ["both sides", "الجانبان"]], "a": 2, "w": "i < 10: zero to nine.", "wa": "i < 10: من صفر إلى تسعة.", "code": ""}, {"q": "What does i < 3 mean or do?", "qa": "ماذا تعني i < 3 أو ماذا تفعل؟", "o": [["15 is young enough", "15 صغير بما يكفي"], ["zero, one, two", "صفر وواحد واثنان"], ["7 people", "7 أشخاص"], ["both sides", "الجانبان"]], "a": 1, "w": "i < 3: zero, one, two.", "wa": "i < 3: صفر وواحد واثنان.", "code": ""}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa; var oc=document.getElementById('cb'); if(oc) oc.remove(); if(d.code){var p=document.createElement('pre'); p.id='cb'; p.textContent=d.code; p.style.cssText='background:#12151c;color:#e8ecf5;padding:12px 14px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font-size:15px;margin:0 0 14px'; el('qar').after(p);}
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
