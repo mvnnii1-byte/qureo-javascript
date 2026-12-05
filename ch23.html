@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 23 - Functions (3) | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+.txt{white-space:pre-wrap}</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 23 · Functions (3)</h1>
+<div class="h1ar">الفصل الثالث والعشرون · الدوال (3)</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 15</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo JavaScript course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "Which version is correct?  (Forgetting return)", "qa": "أي نسخة صحيحة؟  (نسيان return)", "o": [["let per = total / 6; with no return", ""], ["console.log(result) after the function", ""], ["return per;", ""], ["function double(n) { } alone", ""]], "a": 2, "w": "The other versions have the mistake \"Forgetting return\" which gives: return it.", "wa": "النسخ الأخرى فيها الخطأ \"نسيان return\" والنتيجة: أعِدها.", "code": ""}, {"q": "Which version is correct?  (Writing the function but never calling it)", "qa": "أي نسخة صحيحة؟", "o": [["console.log(double(5));", ""], ["console.log(result) after the function", ""], ["let per = total / 6; with no return", ""], ["function double(n) { } alone", ""]], "a": 0, "w": "The other versions have the mistake \"Writing the function but never calling it\" which gives: call it.", "wa": "النسخ الأخرى فيها خطأ، والنتيجة: نادها.", "code": ""}, {"q": "Which version is correct?  (Printing an inner variable after the function)", "qa": "أي نسخة صحيحة؟", "o": [["let per = total / 6; with no return", ""], ["console.log(result) after the function", ""], ["console.log(split5(100))", ""], ["function double(n) { } alone", ""]], "a": 2, "w": "The other versions have the mistake \"Printing an inner variable after the function\" which gives: print the call.", "wa": "النسخ الأخرى فيها خطأ، والنتيجة: اطبع النداء.", "code": ""}, {"q": "Which version is correct?  (One argument for two parameters)", "qa": "أي نسخة صحيحة؟", "o": [["console.log(result) after the function", ""], ["sum(3, 4)", ""], ["let per = total / 6; with no return", ""], ["function double(n) { } alone", ""]], "a": 1, "w": "The other versions have the mistake \"One argument for two parameters\" which gives: pass both.", "wa": "النسخ الأخرى فيها خطأ، والنتيجة: مرّر الاثنين.", "code": ""}, {"q": "Which version is correct?  (Calling without parentheses)", "qa": "أي نسخة صحيحة؟", "o": [["console.log(double(5))", ""], ["console.log(result) after the function", ""], ["function double(n) { } alone", ""], ["let per = total / 6; with no return", ""]], "a": 0, "w": "The other versions have the mistake \"Calling without parentheses\" which gives: add the call.", "wa": "النسخ الأخرى فيها خطأ، والنتيجة: أضف النداء.", "code": ""}, {"q": "Which version is correct?  (Unclear names)", "qa": "أي نسخة صحيحة؟", "o": [["let per = total / 6; with no return", ""], ["function double(n) { } alone", ""], ["console.log(result) after the function", ""], ["function divide6(total) { }", ""]], "a": 3, "w": "The other versions have the mistake \"Unclear names\" which gives: name it clearly.", "wa": "النسخ الأخرى فيها خطأ، والنتيجة: سمِّها بوضوح.", "code": ""}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["an error", ""], ["100", ""], ["10\n14", ""], ["Good morning!", ""]], "a": 1, "w": "Run it line by line. The output is: 100", "wa": "نفّذه سطرًا سطرًا. الناتج: 100", "code": "function divide6(total) {\nlet per = total / 6;\nreturn per;\n}\nconsole.log(divide6(600));"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["an error", ""], ["10\n14", ""], ["100", ""], ["Good morning!", ""]], "a": 1, "w": "Run it line by line. The output is: 10 / 14", "wa": "نفّذه سطرًا سطرًا. الناتج: 10 / 14", "code": "function double(n) {\nreturn n * 2;\n}\nconsole.log(double(5));\nconsole.log(double(7));"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["10\n14", ""], ["Good morning!", ""], ["an error", ""], ["100", ""]], "a": 2, "w": "Run it line by line. The output is: an error", "wa": "نفّذه سطرًا سطرًا. الناتج: an error", "code": "function split5(total) {\nlet result = total / 5;\nreturn result;\n}\nconsole.log(result);"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["an error", ""], ["Good morning!", ""], ["10\n14", ""], ["100", ""]], "a": 1, "w": "Run it line by line. The output is: Good morning!", "wa": "نفّذه سطرًا سطرًا. الناتج: Good morning!", "code": "function goodMorning() {\nlet greeting = \"Good morning!\";\nreturn greeting;\n}\nconsole.log(goodMorning());"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["7", ""], ["100", ""], ["an error", ""], ["10\n14", ""]], "a": 0, "w": "Run it line by line. The output is: 7", "wa": "نفّذه سطرًا سطرًا. الناتج: 7", "code": "function sum(num1, num2) {\nlet result = num1 + num2;\nreturn result;\n}\nconsole.log(sum(3, 4));"}, {"q": "What does a function do?", "qa": "ماذا تفعل الدالة؟", "o": [["receives data and returns a result", ""], ["repeats a block", ""], ["prints by itself", ""], ["stores a list", ""]], "a": 0, "w": "The correct answer is receives data and returns a result.", "wa": "الإجابة الصحيحة: receives data and returns a result.", "code": ""}, {"q": "What is printed?", "qa": "ماذا يُطبع؟", "o": [["undefined", ""], ["an error", ""], ["5", ""], ["10", ""]], "a": 3, "w": "The correct answer is 10.", "wa": "الإجابة الصحيحة: 10.", "code": "function double(n) {\nreturn n * 2;\n}\nconsole.log(double(5));"}, {"q": "result is declared inside the function and printed after it. What happens?", "qa": "‏result مُعلن داخل الدالة ويُطبع بعدها. ماذا يحدث؟", "o": [["an error", ""], ["it prints 20", ""], ["it prints 0", ""], ["nothing prints", ""]], "a": 0, "w": "The correct answer is an error.", "wa": "الإجابة الصحيحة: an error.", "code": ""}, {"q": "How do you call a function that has no parameters?", "qa": "كيف تنادي دالة بلا معاملات؟", "o": [["function goodMorning()", ""], ["call goodMorning", ""], ["goodMorning()", ""], ["goodMorning", ""]], "a": 2, "w": "The correct answer is goodMorning().", "wa": "الإجابة الصحيحة: goodMorning().", "code": ""}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa; var oc=document.getElementById('cb'); if(oc) oc.remove(); if(d.code){var p=document.createElement('pre'); p.id='cb'; p.textContent=d.code; p.style.cssText='background:#12151c;color:#e8ecf5;padding:12px 14px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font-size:15px;margin:0 0 14px'; el('qar').after(p);}
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
